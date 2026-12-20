@@ -1,0 +1,291 @@
+#root .reading-panel .guide-shortcut {
+  display: block;
+  padding: 12px 0 0;
+  color: var(--text-heading, #1f4b3f);
+  text-decoration: underline;
+}
+#root .reading-panel .install-app {
+  background: #ffda83;
+  color: var(--text-heading, #153c33);
+}
+#root .reading-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #1f4b3f40;
+  border-radius: 50%;
+  color: var(--text-heading, #153c33);
+  background: var(--surface, #f8f4e9);
+  cursor: pointer;
+  padding: 0;
+}
+#root dialog.reading-panel {
+  margin: auto;
+  position: fixed;
+  inset: 0;
+  width: min(92vw, 24rem);
+  max-height: 90dvh;
+  color: var(--text-heading, #153c33);
+  background: var(--surface, #f8f4e9);
+  border: 0;
+  border-radius: 22px;
+  padding: 24px;
+  font: 500 1.1rem/1.55 var(--font-body);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.reading-panel::backdrop {
+  background: #102f2799;
+}
+#root .reading-panel h2 {
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+#root .reading-panel label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+#root .reading-panel input {
+  appearance: auto;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: #1f4b3f;
+  margin: 0;
+}
+#root .reading-panel button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: #1f4b3f;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  font: inherit;
+}
+#root :focus-visible {
+  outline: 3px solid #ba6900 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#root :is(a, button, input, select, textarea) {
+  scroll-margin-block: 7rem;
+}
+#root .landing-footer {
+  padding-bottom: calc(106px + env(safe-area-inset-bottom));
+}
+#root .back-to-top {
+  min-height: 44px;
+}
+#root .garden-picker a,
+#root .garden-tools button {
+  min-height: 44px;
+  min-width: 44px;
+}
+#root .garden-guide div {
+  min-width: 0;
+}
+html.samarth-large
+  #root
+  :is(
+    p:not(.benefit-quotes p),
+    li,
+    dd,
+    dt,
+    blockquote,
+    label:not(.language-picker),
+    textarea,
+    input:not([type="checkbox"]),
+    .garden-picker a,
+    .garden-return,
+    .plan-guide-link
+  ) {
+  font-size: 1.25rem !important;
+  line-height: 1.65 !important;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+html.samarth-lite #root *::before {
+  --scene: none !important;
+  --farm-photo: none !important;
+}
+html.samarth-lite #root :is(#help.help, #contact.contact)::before {
+  background-image: none !important;
+}
+html.samarth-lite #root .garden-guide {
+  grid-template-columns: 1fr;
+}
+html.samarth-lite #root .landing-poster {
+  background: var(--forest-deep);
+  min-height: 220px;
+}
+html.samarth-lite #root .farmer-benefits {
+  padding: 44px 7% 86px;
+}
+html.samarth-lite #root .benefit-photos {
+  display: none;
+}
+html.samarth-lite #root .farmer-benefits .eyebrow {
+  position: static;
+  padding: 0;
+}
+html.samarth-lite #root .farmer-benefits .farm-controls {
+  left: 7%;
+}
+html.samarth-lite #root .garden-picker a {
+  padding-inline: 12px;
+  justify-content: center;
+}
+html.samarth-lite #root .landing-hero .farm-controls {
+  display: none;
+}
+html.samarth-lite #root :is(.garden-tools, .farm-controls) button[hidden] {
+  display: none;
+}
+html.samarth-lite,
+html.samarth-lite #root *,
+html.samarth-lite #root *::before,
+html.samarth-lite #root *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 640px) {
+  #root .header-inner {
+    padding-block: 13px;
+  }
+}
+@media (max-width: 540px) {
+  #root :is(.landing-actions, .header-actions, .page-header, .chat-header) {
+    gap: 5px;
+  }
+  #root .brand-tagline {
+    display: none;
+  }
+  #root .landing-actions .login-btn {
+    padding-inline: 9px;
+  }
+  #root .landing-actions .login-btn svg {
+    display: none;
+  }
+  #root .page-header .back-link span {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  #root
+    :is(.landing-bar, .page-header, .header-inner, .chat-header)
+    .brand-name {
+    font-size: 15px;
+  }
+  #root :is(.landing-bar, .page-header, .header-inner, .chat-header) {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+}
+
+/* Reading preferences are independent of the selected color scheme. */
+html.samarth-contrast {
+  --ink: #071e16;
+  --ink-soft: #102b22;
+  --text-heading: #061d17;
+  --text-forest-deep: #061d17;
+  --text-forest: #083623;
+  --text-leaf: #104927;
+  --text-soil: #512d08;
+  --field-border: #294b40;
+  --card-border: 2px solid #294b40;
+  --paper: #fff;
+  --canvas: #fffdf4;
+  --surface: white;
+  --raised: #eeeada;
+}
+html.samarth-contrast[data-theme="dark"] {
+  --ink: white;
+  --ink-soft: #f7fff6;
+  --text-heading: white;
+  --text-forest-deep: white;
+  --text-forest: #d6ffe6;
+  --text-leaf: #b8ffc4;
+  --text-soil: #ffdc80;
+  --field-border: #d8f4e5;
+  --card-border: 2px solid #adcebd;
+  --paper: #0c1e17;
+  --canvas: #030e0b;
+  --surface: #0b201a;
+  --raised: #18372c;
+}
+html.samarth-contrast #root :is(.hero,.landing-hero,.garden,.chat-container,.landing-header,.site-header,.page-header) {
+  background: var(--canvas);
+}
+html.samarth-contrast #root :is(.farm-slides,.dashboard-farm,.service-backdrop,.login-photo,.chat-landscape) {
+  opacity: .09;
+}
+html.samarth-contrast #root :is(section,.landing-footer,.login-main)::before {
+  background-image: none !important;
+}
+html.samarth-contrast #root :is(.feature-card,.landing-cards article,.reading-panel,.farm-tool,.form-card,.login-card) {
+  background: var(--paper);
+  border: var(--card-border);
+}
+html.samarth-contrast #root #features .feature-card { color: var(--text-forest-deep); }
+html.samarth-contrast #root :is(button,a,input,textarea,select,summary):focus-visible {
+  outline: 4px solid #ffbf00 !important;
+  box-shadow: 0 0 0 4px #071a12,0 0 0 9px #071a12;
+}
+html.samarth-contrast #root :is(input,textarea,select,.reading-button,.language-picker,.theme-choice label) {
+  border-color: var(--field-border);
+}
+html.samarth-contrast #root :is(.guide-shortcut,.footer-links a,.back-to-top,.landing-bar nav a) {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+html.samarth-contrast #root :is(.garden-scene,.farmer-benefits,.landing-garden) img { opacity: .15; }
+html.samarth-contrast #root .farm-controls span { box-shadow: 0 0 0 2px #08221c; }
+#root .reading-button, #root label.language-picker {
+  min-width: 44px;
+  min-height: 44px;
+}
+#root .reading-panel { overflow-y: auto; overscroll-behavior: contain; }
+#root .reading-panel label { min-width: 0; }
+#root .reading-panel input { cursor: pointer; }
+html.samarth-large #root :is(.form-card button,.voice-tools button,.farm-tool button,.landing-primary,.reading-panel button,.guide-shortcut,.quick-question,.faq-item summary,.form-card select,.brief-metrics a,.brief-next,.hub-grid a) {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  min-height: 48px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.samarth-large #root :is(.conversation-message,.message-text,.benefit-quotes p) {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+html.samarth-large #root .theme-choice { grid-template-columns: 1fr; }
+html.samarth-large #root .theme-choice label { justify-content: flex-start; padding-inline: 12px; }
+html.samarth-large #root .brief-metrics { grid-template-columns: 1fr; }
+#root .contact-inner :is(.contact-copy,.contact-form,.form-row,label,input,textarea) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  #root .contact-form { padding: 18px; }
+  #root .contact-form .form-row { grid-template-columns: minmax(0,1fr); }
+  #root .contact-form .submit-btn { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 375px) {
+  html #root .site-header .header-inner { padding-inline: 4px; gap: 2px; }
+  html #root .site-header .header-actions { gap: 1px; }
+  html #root .landing-bar { padding-inline: 2px; }
+  html #root .landing-bar .brand-mark { display: none; }
+}

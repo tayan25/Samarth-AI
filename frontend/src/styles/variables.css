@@ -1,0 +1,70 @@
+/* =========================================================
+   SAMARTH AI — stylesheet
+   Palette: forest green / leaf green / wheat gold / soil brown / cream paper
+   Display: Fraunces · Body: Hind · Data/utility: IBM Plex Mono
+   ========================================================= */
+
+:root{
+  --forest:#1F4B3F;
+  --forest-deep:#153731;
+  --leaf:#4C7A57;
+  --leaf-light:#7FA671;
+  --gold:#D9A441;
+  --gold-light:#EFC873;
+  --soil:#6B4423;
+  --cream:#F7F3E8;
+  --cream-dark:#EDE6D3;
+  --white:#FFFFFF;
+  --ink:#24291F;
+  --ink-soft:#4A5148;
+
+  --font-display:'Fraunces', serif;
+  --font-body:'Hind', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --shadow-soft:0 14px 34px -18px rgba(21,55,49,0.35);
+  --shadow-card:0 8px 24px -14px rgba(21,55,49,0.28);
+  --hero-size:clamp(34px,4.6vw,54px);
+  --section-size:clamp(26px,3.4vw,38px);
+  --lead-size:17.5px;
+  --card-title-size:19px;
+  --detail-size:14.5px;
+  --brand-font:600 20px/1.15 var(--font-display);
+  --action-font:600 var(--button-size)/1.5 var(--font-body);
+  --ask-font:700 21px/1.25 var(--font-body);
+  --ask-fill:
+    radial-gradient(ellipse at 36% 0%, #ffffff24, transparent 48%),
+    linear-gradient(150deg, #336652, #1f4b3f 52%, #10352b);
+  --ask-edge:inset 0 2px 2px #ffffff52, inset 0 0 0 1px #092e2480,
+    inset 0 -5px 10px #071e1840;
+  --ask-shadow:var(--ask-edge), 0 4px 0 #102f27,
+    0 8px 12px -5px #081f1a66, 0 22px 36px -12px #0b28217a;
+  --ask-pressed:inset 0 3px 8px #061f1980, 0 1px 0 #102f27, 0 4px 8px #081f1a38;
+  --secondary-hover:#e4dcc4;
+  --page-gutter:28px;
+  --header-gutter:var(--page-gutter);
+  --voice-diameter:198px;
+  --hero-min-height:575px;
+  --hero-top:64px;
+  --hero-bottom:84px;
+  --button-size:14.5px;
+  --field-border:rgba(31,75,63,.28);
+  --card-border:1px solid rgba(31,75,63,.09);
+  --leaf-tint:rgba(76,122,87,.14);
+  --max:100%;
+}
+
+@media (max-width:900px) {
+  :root {
+    --voice-diameter:clamp(144px,42vw,166px);
+    --ask-font:700 17px/1.25 var(--font-body);
+  }
+}
+@media (max-width:640px) {
+  :root { --header-gutter:14px; }
+}
+
+

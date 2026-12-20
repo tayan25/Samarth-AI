@@ -1,0 +1,201 @@
+.daily-plan {
+  margin: 32px auto 22px;
+  scroll-margin-top: 100px;
+  padding: clamp(16px, 3vw, 38px);
+  border: 1px solid #d7d6c6;
+  border-radius: 26px;
+  background: var(--surface, #fffcf5);
+  box-shadow: var(--shadow-card);
+  color: var(--text-forest-deep, var(--forest-deep));
+  overflow-wrap: anywhere;
+}
+.plan-heading,
+.plot-controls,
+.plot-opt,
+.plot-options label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.plan-heading,
+.plot-options {
+  justify-content: space-between;
+}
+.daily-plan h3,
+.daily-plan h4 {
+  font-family: var(--font-display);
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin: 6px 0;
+}
+.daily-plan h3 {
+  font-size: clamp(25px, 3vw, 36px);
+}
+.daily-plan h4 {
+  font-size: 21px;
+}
+.daily-plan small {
+  font-size: 15px;
+  color: var(--text-heading, #486451);
+}
+.daily-plan p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.daily-plan button,
+.plot-controls a,
+.plan-guide-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 17px;
+  min-height: 44px;
+  border-radius: 30px;
+  font:
+    600 16px/1.4 Hind,
+    sans-serif;
+  border: 1px solid #bccbbf;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  cursor: pointer;
+}
+.daily-plan button:hover,
+.plot-controls a:hover {
+  box-shadow: 0 3px 10px #15373122;
+}
+.daily-plan button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.daily-plan .plan-primary,
+.plan-guide-link {
+  background: var(--forest);
+  color: white;
+  border-color: var(--forest);
+}
+.plan-guide-link {
+  margin-top: 14px;
+}
+.plan-weather,
+.plan-calendar,
+.plot-form {
+  border-radius: 16px;
+  background: var(--raised, #edf2e8);
+  padding: 16px;
+  margin: 16px 0;
+}
+.plan-weather p {
+  margin: 0;
+}
+.plan-calendar {
+  background: var(--surface, #f4eddb);
+}
+.plan-calendar summary,
+.plot-options label,
+.plot-opt {
+  cursor: pointer;
+  font-weight: 600;
+}
+.plan-calendar > div {
+  padding: 9px 0;
+  border-bottom: 1px solid #d6d6c8;
+  display: grid;
+  grid-template-columns: minmax(95px, 22%) 1fr;
+  gap: 10px;
+}
+.plot-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 15px;
+}
+.plot-form label {
+  font-weight: 600;
+  min-width: 0;
+}
+.plot-form input:not([type="checkbox"]),
+.plot-form select {
+  display: block;
+  box-sizing: border-box;
+  background: var(--surface, #fff);
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  min-height: 46px;
+  margin-top: 6px;
+  border: 1px solid #9db6ab;
+  padding: 9px;
+  color: inherit;
+  font:
+    400 16px Hind,
+    sans-serif;
+}
+.plot-opt,
+.plot-form .plot-controls {
+  grid-column: 1/-1;
+}
+.daily-plan input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--forest);
+}
+.plot-row {
+  display: grid;
+  grid-template-columns: clamp(80px, 13vw, 160px) minmax(0, 1fr);
+  gap: 20px;
+  border-top: 1px solid #dedecf;
+  padding: 22px 0;
+}
+.plot-row > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.plot-info:only-child {
+  grid-column: 1/-1;
+}
+.plot-info .plan-reason {
+  font-weight: 600;
+  color: var(--text-alert, #80541c);
+  margin-top: 14px;
+}
+.plot-info .plan-rain {
+  background: var(--raised, #e1efeb);
+  border-left: 3px solid var(--forest);
+  padding: 10px;
+}
+.plot-controls {
+  margin-top: 12px;
+}
+.plot-options button {
+  color: var(--text-alert, #893b2a);
+  border: 0;
+  background: transparent;
+}
+.plan-reminder {
+  text-align: center;
+  background: var(--forest-deep);
+  padding: 12px;
+}
+.plan-reminder a {
+  color: #ffdc8a;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .plot-row {
+    display: block;
+  }
+  .plot-row > img {
+    width: 60px;
+    float: right;
+    margin-left: 8px;
+  }
+  .plot-controls {
+    clear: both;
+    gap: 6px;
+  }
+  .daily-plan button,
+  .plot-controls a {
+    padding-inline: 12px;
+  }
+}

@@ -1,0 +1,38 @@
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  width: 100%;
+}
+#crop-advisor legend {
+  margin-block: 8px 16px;
+}
+#crop-advisor button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.crop-grid dl {
+  margin: 0;
+}
+.crop-grid dl > div {
+  padding: 8px 0;
+  border-top: 1px solid #dadac7;
+}
+.crop-grid dd {
+  margin: 0;
+  font-weight: 600;
+}
+.crop-grid dl > div:last-child {
+  background: var(--forest-deep);
+  color: var(--cream);
+  padding: 12px;
+  border-radius: 12px;
+}
+.crop-warning {
+  color: var(--text-alert, #8c420b);
+}
+.crop-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}

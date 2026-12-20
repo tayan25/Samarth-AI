@@ -1,0 +1,139 @@
+/* Shared finish, loaded after each route's own layout rules. */
+:root {
+  --shadow-card: 0 2px 4px #15373108, 0 12px 26px -14px #15373138;
+  --shadow-soft: 0 3px 6px #15373109, 0 24px 50px -24px #102e2852;
+  --card-border: 1px solid #1f4b3f20;
+  --paper: linear-gradient(145deg, #fffef9, #fcf9ef 72%, #f6f0df);
+  --edge: inset 0 1px 0 #ffffffcf, inset 0 -1px 0 #76592412;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h128v128H0z' filter='url(%23g)' opacity='.095'/%3E%3C/svg%3E");
+}
+
+:is(.landing-header, .site-header, .page-header) {
+  background: var(--surface, #faf7ed);
+  border-bottom: 1px solid #15373122;
+  box-shadow: 0 4px 22px -12px #12312733;
+}
+@supports (backdrop-filter: blur(1px)) {
+  :is(.landing-header, .site-header, .page-header) {
+    background: linear-gradient(115deg, #fbf8eef5, #f7f3e8df);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+.brand .brand-mark {
+  background: linear-gradient(140deg, #326651, var(--forest-deep));
+  box-shadow: inset 0 1px 2px #ffffff45, 0 3px 7px #16393126;
+}
+:is(.landing-copy h1, .hero-copy h1, .landing h2, .section-title, .form-card h2) {
+  text-wrap: balance;
+}
+:is(.landing-cards, .feature-card, .story-card, .service-item) p {
+  text-wrap: pretty;
+  line-height: 1.65;
+}
+.landing .farm-slides::after {
+  background: linear-gradient(0deg, #0b2d286e, transparent 36%),
+    linear-gradient(135deg, #f9d1882b, transparent 62%, #103b302e);
+}
+.landing .landing-services::before {
+  filter: blur(4px) saturate(.72) sepia(.09);
+  opacity: .44;
+}
+/* A small repeating texture is painted independently of the blurred photograph. */
+:is(#features.features, #how-it-works.how, #about.about)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--grain), linear-gradient(155deg, #ffcd700b, transparent 45%, #041f1c38);
+  box-shadow: inset 0 1px #efc87338, inset 0 -1px #efc8732b;
+}
+.landing-garden {
+  background: var(--grain), linear-gradient(112deg, #102f2a, var(--forest) 68%);
+}
+
+:is(.login-card, .contact-form, .form-card, .story-card, .farm-tool,
+    .landing-cards article, .team article, .community-feed article) {
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--edge), var(--shadow-card);
+}
+:is(.login-card, .form-card, .contact-form) {
+  box-shadow: var(--edge), var(--shadow-soft);
+}
+.landing-cards article, .feature-card {
+  padding: clamp(20px, 2vw, 32px);
+  position: relative;
+}
+.feature-card {
+  background: linear-gradient(148deg, #fffbee, var(--cream) 64%, #ece3cc);
+  box-shadow: var(--edge), 0 3px #cabf9e, 0 6px 8px -4px #081d1975,
+    0 22px 32px -16px #041f1dc2;
+}
+.feature-card::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--leaf);
+  border-right: 2px solid var(--leaf);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.landing-cards article svg, .feature-card .feature-icon {
+  background: linear-gradient(140deg, #f8f7e9, #e4e9d6);
+  border: 1px solid #45653d24;
+  border-radius: var(--radius-md);
+  box-shadow: var(--edge), 0 4px 8px -5px #15373145;
+  width: 56px;
+  height: 56px;
+  color: var(--text-forest, var(--forest));
+}
+.landing-cards article svg { padding: 10px; box-sizing: border-box; }
+.feature-card .feature-icon svg { width: 34px; height: 34px; }
+.faq-item {
+  border: var(--card-border);
+  background: var(--surface, #fffef9);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px -10px #15373155;
+}
+.faq-item[open] {
+  border-color: #4c7a5766;
+  box-shadow: inset 3px 0 var(--gold), var(--shadow-card);
+}
+:is(.landing-primary, .login-btn, .cta-btn, .submit-btn, .premium-button, .primary-btn, .support-btn,
+    .primary-button, .continue-button):not(:disabled) {
+  color: #fffdf4;
+  background: linear-gradient(165deg, #ffffff0d, #092e241a) var(--forest);
+  border-radius: 100px;
+  box-shadow: inset 0 1px #ffffff30, 0 2px 2px #102e281c, 0 8px 16px -8px #12312777;
+}
+:is(.form-card, .profile-form, .contact-form, .farm-tool, .community)
+  :is(input:not([type=radio], [type=checkbox], [type=range]), textarea, select):focus-visible {
+  outline: 3px solid #4c7a5740;
+  outline-offset: 2px;
+  border-color: var(--forest);
+}
+@media (hover: hover) {
+  .landing-cards article:hover { box-shadow: var(--edge), var(--shadow-soft); }
+  :is(.landing-primary, .login-btn, .cta-btn, .submit-btn, .premium-button, .primary-btn, .support-btn,
+      .primary-button, .continue-button):not(:disabled):hover {
+    background-image: linear-gradient(165deg, #17383118, #102f2980);
+  }
+}
+@media (max-width: 640px) {
+  .landing-cards article, .feature-card { padding: 18px; }
+  .landing-cards article { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
+  .landing-cards article svg, .feature-card .feature-icon { width: 48px; height: 48px; }
+  .landing-cards article svg { padding: 7px; }
+  .feature-card::after { right: 20px; top: 23px; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is(.landing-header, .site-header, .page-header) {
+    backdrop-filter: none;
+    background: var(--canvas, var(--cream));
+  }
+}

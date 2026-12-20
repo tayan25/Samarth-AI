@@ -1,0 +1,247 @@
+.landing-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-header > .back-link,
+.chat-header > .brand {
+  margin-left: auto;
+}
+.chat-header {
+  gap: 12px;
+}
+.standalone-language {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  right: var(--header-gutter);
+}
+label.language-picker {
+  display: inline-flex;
+  flex: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding-inline: 12px;
+  margin: 0;
+  background: var(--canvas, var(--cream));
+  border: 1px solid #1f4b3f38;
+  border-radius: 24px;
+  color: var(--text-forest, var(--forest));
+  font: 600 13px/1 var(--font-body);
+}
+.language-picker svg {
+  width: 18px;
+  height: 18px;
+}
+label.language-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+label.language-picker:hover {
+  background: var(--raised, var(--cream-dark));
+  border-color: var(--leaf);
+}
+label.language-picker:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (max-width: 1320px) {
+  label.language-picker {
+    width: 38px;
+    padding: 0;
+  }
+  .language-picker > span {
+    display: none;
+  }
+  .site-header .header-inner {
+    gap: 12px;
+  }
+  .site-header .main-nav {
+    gap: 14px;
+  }
+  .site-header .header-actions {
+    gap: 6px;
+  }
+}
+@media (min-width: 1151px) and (max-width: 1260px) {
+  .site-header .header-actions .cta-btn span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .site-header .weather-mini,
+  .site-header .cta-btn span {
+    display: none;
+  }
+  .site-header .header-actions :is(.weather-toggle, .cta-btn) {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 540px) {
+  .landing-actions {
+    gap: 6px;
+  }
+  .chat-header .header-left,
+  #root .chat-header,
+  #root .page-header {
+    gap: 7px;
+  }
+  #root .chat-title-main {
+    font-size: 15px;
+  }
+  #root .chat-title-sub {
+    font-size: 11px;
+  }
+  #root .landing-bar .login-btn svg {
+    display: none;
+  }
+  #root .landing-bar .login-btn {
+    padding-inline: 12px;
+  }
+  #root .header-inner {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  #root .header-actions {
+    gap: 3px;
+  }
+}
+@media (min-width: 375px) and (max-width: 420px) {
+  #root .header-inner {
+    min-height: 68px;
+  }
+  #root .header-inner .brand {
+    gap: 6px;
+  }
+  #root .header-inner .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  #root .header-inner .brand-tagline {
+    font-size: 8px;
+  }
+  #root .header-inner .brand-name {
+    font-size: 17px;
+  }
+}
+@media (max-width: 374px) {
+  #root .header-actions {
+    gap: 1px;
+  }
+  #root .header-inner .brand-name {
+    font-size: 15px;
+  }
+  #root .page-header .brand-mark,
+  #root .chat-title-sub {
+    display: none;
+  }
+  #root .landing-bar {
+    gap: 4px;
+  }
+}
+html[lang]:not([lang="en"]) #root {
+  overflow-wrap: anywhere;
+  --font-display: var(--script);
+  --font-body: var(--script);
+  --font-mono: var(--script);
+  --ask-font: 700 clamp(14px, 1.6vw, 18px)/1.45 var(--script);
+  --brand-font: 600 19px/1.35 var(--script);
+  --action-font: 600 14px/1.5 var(--script);
+  font-family: var(--script);
+}
+html[lang]:not([lang="en"])
+  #root
+  :is(
+    h1,
+    h2,
+    h3,
+    .brand-name,
+    .eyebrow,
+    .landing-eyebrow,
+    .orb-title,
+    .ask-emblem span,
+    button,
+    input,
+    textarea,
+    select,
+    label,
+    .brand-tagline,
+    .conversation-label
+  ) {
+  font-family: var(--script);
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+html[lang]:not([lang="en"])
+  #root
+  :is(h1, h2, h3, .brand-name, .eyebrow, .landing-eyebrow) {
+  overflow-wrap: anywhere;
+}
+html[lang]:not([lang="en"])
+  #root
+  :is(.orb-title, .ask-emblem > span:first-of-type) {
+  font-size: clamp(13px, calc(var(--voice-diameter) * 0.068), 18px);
+  white-space: nowrap;
+}
+html[lang]:not([lang="en"]) #root .orb-subtitle {
+  font-size: clamp(10px, 1vw, 13px);
+  max-width: 80%;
+  text-align: center;
+  white-space: normal;
+}
+html[lang]:not([lang="en"]) #root .live-talk {
+  max-width: min(220px, 65vw);
+  white-space: normal;
+}
+html[lang]:not([lang="en"]) #root .ask-emblem[aria-pressed] > span:first-of-type {
+  white-space: normal;
+}
+html[lang]:not([lang="en"]) #root .samarth-dock {
+  font-family: var(--script);
+}
+@media (max-width: 640px) {
+  html[lang]:not([lang="en"]) #root .brand-tagline {
+    font-size: 9px;
+  }
+  html[lang]:not([lang="en"]) #root .landing-bar {
+    gap: 6px;
+  }
+}
+@media (max-width: 374px) {
+  #root .brand-tagline {
+    display: none;
+  }
+}
+
+/* Preserve vowel marks and conjuncts in regional scripts. */
+html[lang]:not([lang="en"]) #root :is(p,li,dd,dt,blockquote,summary,.conversation-message,.message-text,.brief-metrics,.hub-grid,.footer-links,.theme-choice) {
+  font-family: var(--script);
+  line-height: 1.75;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+html[lang]:not([lang="en"]) #root :is(h1,h2,h3,h4,blockquote) em {
+  font-style: normal;
+  letter-spacing: normal;
+}
+html[lang]:not([lang="en"]) #root :is(h4,legend,.theme-choice label,.garden-link) {
+  font-family: var(--script);
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+html:is([lang=bn],[lang=as],[lang=hi],[lang=mr]) #root :is(.landing-description,.garden-guide p,.feature-card p,.conversation-message) {
+  font-size: max(1.0625rem, var(--detail-size));
+  line-height: 1.8;
+}

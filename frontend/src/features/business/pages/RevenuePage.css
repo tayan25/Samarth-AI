@@ -1,0 +1,199 @@
+.revenue-page {
+  min-height: 100vh;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+
+.revenue-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 65px 20px 70px;
+}
+
+.revenue-title {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 48px;
+}
+
+.revenue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(212, 155, 50, 0.12);
+  border: 1px solid rgba(212, 155, 50, 0.22);
+  color: var(--text-soil, var(--soil));
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+}
+
+.revenue-title h1 {
+  margin: 0 0 16px;
+}
+
+.revenue-title h1 em {
+  color: var(--text-leaf, var(--leaf));
+  font-style: italic;
+}
+
+.revenue-title p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  font-size: var(--lead-size);
+}
+
+.revenue-model {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.revenue-card {
+  background: var(--surface, var(--white));
+  padding: 27px;
+  transition: 0.2s ease;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.revenue-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 38px rgba(31, 75, 63, 0.1);
+}
+
+.revenue-card.featured {
+  border: 2px solid rgba(212, 155, 50, 0.45);
+}
+
+.revenue-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.revenue-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(31, 75, 63, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex: none;
+}
+
+.revenue-card h2 {
+  font-family: var(--font-display);
+  margin: 0 0 4px;
+  font-size: var(--card-title-size);
+  font-weight: 700;
+}
+
+.revenue-type {
+  color: var(--text-soil, var(--soil));
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.revenue-card p {
+  color: var(--ink-soft);
+  font-size: var(--detail-size);
+  line-height: 1.65;
+  margin: 0 0 17px;
+}
+
+.revenue-example {
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: rgba(31, 75, 63, 0.045);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.revenue-example strong {
+  display: block;
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin-bottom: 4px;
+}
+
+.sustainability {
+  margin-top: 45px;
+  padding: 32px;
+  background: var(--forest-deep);
+  border-radius: 24px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(31, 75, 63, 0.15);
+}
+
+.sustainability h2 {
+  font-family: var(--font-display);
+  font-size: 29px;
+  margin: 0 0 10px;
+}
+
+.sustainability p {
+  max-width: 700px;
+  margin: 0 auto 25px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.sustainability-points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sustainability-point {
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.revenue-footer {
+  text-align: center;
+  padding: 25px 20px 35px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .revenue-main {
+    padding: 45px 16px 50px;
+  }
+
+  .revenue-title p {
+    font-size: var(--lead-size);
+  }
+
+  .revenue-model {
+    grid-template-columns: 1fr;
+  }
+
+  .revenue-card {
+    padding: 23px;
+  }
+
+  .sustainability {
+    padding: 25px 20px;
+  }
+}

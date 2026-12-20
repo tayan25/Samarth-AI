@@ -1,0 +1,91 @@
+.farm-tool {
+  padding: clamp(16px, 3vw, 36px);
+  margin-block: 32px;
+  border-radius: 24px;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  box-shadow: var(--shadow-soft);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 105px;
+}
+.farm-tool h2 {
+  font-size: clamp(24px, 3vw, 36px);
+}
+.farm-tool p,
+.farm-tool fieldset,
+.mandi-pair {
+  margin-block: 16px;
+}
+.farm-tool fieldset {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.farm-tool label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+  font-weight: 600;
+}
+.farm-tool > label {
+  max-width: 320px;
+}
+.farm-tool input,
+.farm-tool button {
+  font: inherit;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #b9cbbf;
+  background: var(--surface, white);
+  color: inherit;
+}
+.farm-tool button {
+  background: var(--forest-deep);
+  color: var(--cream);
+  cursor: pointer;
+  border-color: transparent;
+  margin-right: 4px;
+}
+.farm-tool button:hover {
+  background: #316048;
+}
+.farm-tool a {
+  color: inherit;
+  text-decoration: underline;
+}
+.mandi-pair,
+.mandi-reports {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.mandi-reports {
+  max-height: 340px;
+  overflow: auto;
+}
+.farm-tool article {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  border: 1px solid #dadac7;
+  background: var(--surface, #fffdf6);
+  border-radius: 18px;
+  padding: 16px;
+  min-width: 0;
+}
+.farm-tool output {
+  display: block;
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: var(--forest-deep);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 1.15rem;
+}

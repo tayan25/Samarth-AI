@@ -1,0 +1,64 @@
+#help.help, #contact.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 76px;
+}
+
+#help.help::before, #contact.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(3px) saturate(.82);
+  opacity: .6;
+  mask-composite: intersect;
+}
+
+#help.help::before {
+  inset: auto 0 -6px -6px;
+  width: 53%;
+  height: min(64%, 430px);
+  background: url("../../../assets/images/rural/palacode.jpg") center 45% / cover;
+  mask-image: linear-gradient(transparent, black 37%, black 70%, transparent),
+    linear-gradient(90deg, black 46%, transparent 96%);
+}
+
+#contact.contact::before {
+  inset: -6px auto -6px 9%;
+  width: 46%;
+  background: url("../../../assets/images/rural/puthur.jpg") center 4% / cover;
+  mask-image: linear-gradient(90deg, transparent 6%, #0002 31%, black 60%, transparent 99%),
+    linear-gradient(transparent, #0003 30%, black 54%, black 76%, transparent);
+}
+
+@media (max-width: 980px) {
+  #help.help::before, #contact.contact::before {
+    inset: 0 -6px auto auto;
+    height: 390px;
+    width: 100%;
+    mask-image: linear-gradient(90deg, transparent, #0002 50%, black),
+      linear-gradient(transparent, black 20%, black 68%, transparent);
+  }
+  #contact.contact::before {
+    height: 490px;
+    width: 74%;
+    background-position: center 14%;
+  }
+}
+
+@media (max-width: 600px) {
+  #help.help::before {
+    height: 320px;
+    background-position: 80% center;
+    mask-image: linear-gradient(transparent, #0003 40%, #0003 66%, black),
+      linear-gradient(black 80%, transparent);
+  }
+  #contact.contact::before {
+    top: 135px;
+    width: 62%;
+    height: 350px;
+    mask-image: linear-gradient(90deg, transparent 12%, black 72%),
+      linear-gradient(transparent, black 35%, #0003 68%, transparent);
+  }
+}

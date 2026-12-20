@@ -1,0 +1,90 @@
+.schemes-inner {
+  max-width: 1050px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+}
+
+.scheme-card {
+  background: var(--surface, var(--white));
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.scheme-card h2 {
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: var(--card-title-size);
+  font-weight: 700;
+}
+
+.scheme-card p {
+  font-size: var(--detail-size);
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.scheme-tag {
+  display: inline-block;
+  background: var(--leaf-tint);
+  color: var(--text-forest, var(--forest));
+  padding: 0.35rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.scheme-link {
+  color: var(--text-forest, var(--forest));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.scheme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.find-section {
+  background: var(--surface, var(--white));
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.find-section h2 {
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin-top: 0;
+}
+
+.result-box {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: var(--leaf-tint);
+  border-radius: 10px;
+  color: var(--text-forest-deep, var(--forest-deep));
+  line-height: 1.6;
+}
+
+.note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .scheme-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

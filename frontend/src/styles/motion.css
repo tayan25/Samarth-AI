@@ -1,0 +1,181 @@
+/* Reserve the final width throughout the count. Only the final value is announced. */
+.motion-count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.motion-count > span {
+  grid-area: 1 / 1;
+}
+.motion-count .count-final {
+  opacity: 0;
+}
+.brief-metrics strong :is(.motion-count, .motion-count span, .loading-line) {
+  margin: 0;
+  font: inherit;
+}
+.loading-line {
+  display: inline-block;
+  position: relative;
+  width: min(100%, 7em);
+  min-width: 2em;
+  height: 0.78em;
+  overflow: hidden;
+  border-radius: 0.3em;
+  background: #1f4b3f18;
+  vertical-align: middle;
+}
+.loading-line > span {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.samarth-lite) {
+    .loading-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 15%,
+        #fff9,
+        transparent 85%
+      );
+      animation: loading-light 1.4s ease-in-out infinite;
+    }
+    :is(.farm-slides, .benefit-photos) img.is-current,
+    .garden-scene img.garden-visible {
+      animation: field-zoom 7s ease-in-out both;
+    }
+    :is(.farm-slides, .benefit-photos, .garden-scene)[data-paused="true"] img {
+      animation-play-state: paused;
+    }
+    :is(
+      .brief-metrics a,
+      .brief-next,
+      .hub-grid a,
+      .hub-recent a,
+      .community-link,
+      .primary-btn,
+      .support-btn,
+      .continue-button,
+      .primary-button,
+      .submit-btn,
+      .cta-btn,
+      .landing-primary,
+      .login-btn,
+      .google-button,
+      .back-link,
+      .premium-button,
+      .landing-watch,
+      .plan-primary,
+      .farm-tool button
+    ) {
+      transition:
+        transform 180ms ease-out,
+        scale 140ms ease-out,
+        box-shadow 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease;
+    }
+    :is(
+        .brief-metrics a,
+        .brief-next,
+        .hub-grid a,
+        .hub-recent a,
+        .community-link,
+        .primary-btn,
+        .support-btn,
+        .continue-button,
+        .primary-button,
+        .submit-btn,
+        .cta-btn,
+        .landing-primary,
+        .login-btn,
+        .google-button,
+        .back-link,
+        .premium-button,
+        .landing-watch,
+        .plan-primary,
+        .farm-tool button
+      ):active:not(:disabled) {
+      scale: 0.976;
+      transition-duration: 65ms;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      :is(
+        .brief-metrics a,
+        .brief-next,
+        .hub-grid a,
+        .hub-recent a,
+        .community-link
+      ):hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-soft);
+      }
+    }
+    @supports (interpolate-size: allow-keywords) and
+      selector(details::details-content) {
+      :is(
+        .faq-item,
+        .farm-hub details,
+        .alerts-box details,
+        .plan-calendar
+      )::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        block-size: 0;
+        opacity: 0;
+        transition:
+          block-size 260ms ease,
+          opacity 180ms ease,
+          content-visibility 260ms allow-discrete;
+      }
+      :is(
+          .faq-item,
+          .farm-hub details,
+          .alerts-box details,
+          .plan-calendar
+        )[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+        overflow: visible;
+      }
+    }
+  }
+}
+@keyframes loading-light {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes field-zoom {
+  from {
+    scale: 1.045;
+  }
+  to {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .loading-line {
+    width: auto;
+    height: auto;
+  }
+  .loading-line > span {
+    position: static;
+    clip-path: none;
+  }
+  .loading-line::after {
+    display: none;
+  }
+}

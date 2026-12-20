@@ -1,0 +1,57 @@
+.service-backdrop {
+  position: absolute;
+  inset: auto 0 auto;
+  z-index: -1;
+  height: clamp(360px, 34vw, 520px);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(black 30%, transparent);
+}
+
+.service-backdrop img {
+  position: absolute;
+  right: 0;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: blur(3px) saturate(0.8);
+  transform: scale(1.03);
+  mask-image: linear-gradient(90deg, transparent, #0002 25%, #000d 60%, black);
+}
+
+.service-backdrop + main.wrap > .subtitle {
+  max-width: min(55%, 34em);
+  margin-bottom: 40px;
+  text-wrap: balance;
+}
+
+.service-backdrop:has(+ .schemes-inner) img {
+  object-position: center bottom;
+  height: 80%;
+  mask-image:
+    linear-gradient(90deg, transparent, #0002 25%, #000d 60%, black),
+    linear-gradient(black 65%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 760px) {
+  .service-backdrop {
+    position: relative;
+    height: 170px;
+    margin-bottom: -78px;
+    mask-image: linear-gradient(black 8%, transparent 96%);
+  }
+  .service-backdrop img {
+    width: 100%;
+    mask-image: none;
+    filter: blur(2px) saturate(0.8);
+  }
+  .service-backdrop:has(+ .schemes-inner) img {
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+  .service-backdrop + main.wrap > .subtitle {
+    max-width: none;
+    margin-bottom: 26px;
+  }
+}

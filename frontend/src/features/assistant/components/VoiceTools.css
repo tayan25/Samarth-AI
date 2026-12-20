@@ -1,0 +1,187 @@
+.voice-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text-heading, #1f4b3f);
+  font:
+    600 15px/1.4 Hind,
+    sans-serif;
+}
+.voice-tools button,
+.farm-panel .voice-tools button {
+  float: none;
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 24px;
+  border: 1px solid #b9c9b9;
+  background: var(--surface, #fffaf0);
+  color: var(--text-heading, #174335);
+  font: inherit;
+  cursor: pointer;
+  margin: 0;
+}
+.voice-tools button:is(:hover, [aria-pressed="true"], [type="submit"]) {
+  background: #1f4b3f;
+  color: #fff;
+}
+.voice-tools button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.voice-tools .voice-editor {
+  width: min(440px, 92vw);
+  max-height: 85dvh;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--text-heading, #153731);
+  background: var(--surface, #faf6eb);
+  text-align: left;
+  box-shadow: 0 16px 64px #0004;
+}
+.voice-tools .voice-editor::backdrop {
+  background: #102c278c;
+}
+.voice-tools .voice-editor form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  justify-content: flex-end;
+}
+.voice-tools .voice-editor label,
+.voice-tools .voice-editor p {
+  width: 100%;
+}
+.voice-tools .voice-editor textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #85a28d;
+  border-radius: 12px;
+  color: inherit;
+  font:
+    400 17px/1.5 Hind,
+    sans-serif;
+}
+.samarth-panel .voice-tools,
+.saved-chat .voice-tools {
+  margin-top: 8px;
+}
+.hero-inner .voice-conversation.active:has(.voice-tools) {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.voice-conversation.active .conversation-messages {
+  min-height: 110px;
+  flex: 1 1 auto;
+}
+.voice-conversation.active
+  :is(.conversation-header, .voice-tools, .conversation-footer) {
+  flex-shrink: 0;
+}
+.voice-conversation .voice-tools {
+  padding: 6px 10px;
+}
+.landing .ask-float > .voice-tools {
+  position: absolute;
+  top: calc(100% + 52px);
+  width: 100%;
+  z-index: 3;
+}
+.landing .ask-float:has(.voice-tools) {
+  margin-bottom: 178px;
+}
+.chat-container > .voice-tools {
+  padding: 4px;
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .voice-tools button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+}
+
+.voice-tools .attach-trigger { display: inline-flex; align-items: center; gap: 5px; }
+.attach-trigger svg { width: 17px; height: 17px; }
+.voice-tools .file-editor { overflow-y: auto; overscroll-behavior: contain; }
+.voice-tools .file-editor form { align-items: center; gap: 12px; }
+.file-editor h3 { width: 100%; margin: 0; }
+.file-editor input { display: block; width: 100%; margin-top: 8px; font: inherit; }
+.file-editor img { max-height: 140px; max-width: 100%; margin: auto; border-radius: 12px; }
+.file-editor .file-name { flex: 1 1 60%; overflow-wrap: anywhere; }
+.voice-tools .file-editor p { margin: 0; font: inherit; }
+.voice-tools .file-editor textarea { background: var(--canvas,white); }
+
+.voice-tools .chat-compose {
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--field-border, #8ba898);
+  border-radius: 27px;
+  background: var(--canvas, #faf6eb);
+  color: var(--ink, #153731);
+}
+.chat-compose:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.chat-compose > form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.chat-compose > form textarea {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  field-sizing: content;
+  min-height: 44px;
+  max-height: calc(4.5em + 20px);
+  padding: 10px 4px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: 400 max(16px, 1rem)/1.5 Hind, sans-serif;
+}
+.chat-compose textarea::placeholder { color: inherit; opacity: .75; }
+.voice-tools .chat-compose > .attach-trigger,
+.voice-tools .chat-compose > form > button[type=submit] {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+}
+.voice-tools .chat-compose .attach-trigger {
+  color: inherit;
+  background: transparent;
+}
+.chat-compose .attach-trigger svg { width: 21px; height: 21px; }
+.voice-tools .chat-compose > form button {
+  background: #ffce69;
+  color: #12372e;
+}
+.chat-compose > form button:enabled:hover { filter: brightness(1.08); }
+.chat-compose > form button:enabled:active { transform: scale(.94); }

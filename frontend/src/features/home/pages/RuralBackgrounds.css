@@ -1,0 +1,100 @@
+#features.features {
+  --scene: url("../../../assets/images/rural/nagpur.jpg");
+  --position: center 48%;
+  --shade: linear-gradient(90deg, #102f2799, #102f27dc 45%, #102f27dc 55%, #102f2799);
+}
+
+#how-it-works.how {
+  --scene: url("../../../assets/images/rural/mustard.jpg");
+  --position: center 40%;
+  --shade: linear-gradient(90deg, #102f27cc, #102f27ab 34%, #102f27e0 58%);
+}
+
+#about.about {
+  --scene: url("../../../assets/images/rural/village.jpg");
+  --position: center;
+  --shade: linear-gradient(90deg, #102f27ed, #102f27d9 52%, #102f27a8);
+}
+
+:is(#features.features, #how-it-works.how, #about.about) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+:is(#features.features, #how-it-works.how, #about.about)::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--shade), var(--scene) var(--position) / cover no-repeat;
+  filter: blur(3px) saturate(.85);
+}
+
+@media (max-width: 900px) {
+  #features.features {
+    --shade: linear-gradient(#102f27dc, #102f2799 40%);
+  }
+  #how-it-works.how, #about.about {
+    --shade: linear-gradient(#102f27bf, #102f27df 42%, #102f27cc);
+  }
+}
+
+:is(#services.services, #stories.stories) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 76px;
+}
+
+:is(#services.services, #stories.stories)::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--farm-photo) var(--crop) / cover no-repeat;
+  filter: blur(3px) saturate(.85);
+  opacity: .62;
+  mask-composite: intersect;
+}
+
+#services.services {
+  --farm-photo: url("../../../assets/images/rural/champa.jpg");
+  --crop: center 51%;
+}
+#services.services::before {
+  left: 44%;
+  height: 310px;
+  mask-image: linear-gradient(90deg, transparent 12%, #0002 38%, black 72%),
+    linear-gradient(transparent, black 105px, black 78%, transparent);
+}
+#services .service-item {
+  background: rgb(247 243 232 / 95%);
+}
+
+#stories.stories {
+  --farm-photo: url("../../../assets/images/rural/hingoli.jpg");
+  --crop: center bottom;
+}
+#stories.stories::before {
+  right: 36%;
+  height: clamp(310px, 24vw, 420px);
+  mask-image: linear-gradient(90deg, black 18%, #0002 47%, transparent),
+    linear-gradient(transparent, black 98px, black 65%, transparent);
+}
+
+@media (max-width: 980px) {
+  #services.services::before,
+  #stories.stories::before {
+    left: -6px;
+    right: -6px;
+    height: 300px;
+    opacity: .55;
+    mask-image: linear-gradient(transparent, black 50px, #0004 115px, #0004 170px, black 230px, transparent);
+  }
+  #stories.stories {
+    --crop: 18% 87%;
+  }
+}

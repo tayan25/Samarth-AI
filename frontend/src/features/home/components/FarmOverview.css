@@ -1,0 +1,290 @@
+.farm-brief,
+.wrap.farm-hub {
+  color: var(--text-forest-deep, var(--forest-deep));
+  overflow-wrap: anywhere;
+}
+.farm-brief {
+  max-width: 660px;
+}
+.farm-brief .eyebrow span {
+  color: var(--gold);
+  margin-inline: 5px;
+}
+.farm-sprig {
+  width: 32px;
+  height: 27px;
+  vertical-align: middle;
+  margin: -4px 9px 0 0;
+  color: var(--text-leaf, var(--leaf));
+}
+.farm-brief h1 {
+  text-wrap: balance;
+}
+.brief-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.brief-metrics a,
+.brief-next,
+.hub-grid a,
+.hub-recent a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.brief-metrics a {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  border: var(--card-border);
+  border-radius: 18px;
+  background: var(--surface, #fffdf5e8);
+  padding: clamp(12px, 1.25vw, 20px);
+  box-shadow: var(--shadow-card);
+}
+.brief-metrics svg,
+.farm-hub svg,
+.brief-next svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--text-forest, var(--forest));
+}
+.brief-metrics span {
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 6px;
+}
+.brief-metrics strong {
+  font: 600 clamp(18px, 1.8vw, 28px)/1.2 var(--font-display);
+  max-width: 100%;
+}
+.brief-metrics small {
+  color: var(--ink-soft);
+  margin-top: auto;
+}
+.brief-next {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  border-radius: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(115deg, #163b32, #285744);
+  color: var(--cream);
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+}
+.brief-next::before {
+  content: "";
+  position: absolute;
+  inset: 0 8% 0 auto;
+  width: min(35%, 170px);
+  background: url("./leaf-branch.svg") center bottom / cover no-repeat;
+  opacity: 0.37;
+  mask-image: linear-gradient(90deg, transparent, black 43%);
+  pointer-events: none;
+  z-index: -1;
+}
+.brief-next small {
+  display: block;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+.brief-next svg {
+  color: var(--gold-light);
+}
+.brief-next.farm-advice { display: block; color: #fffaf0; }
+.farm-advice > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.farm-advice > a span { min-width: 0; }
+.farm-advice svg { flex-shrink: 0; }
+.advice-reason { display: block; font-weight: 400; }
+.farm-advice > div { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.farm-advice button, .farm-brief .advice-restore {
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 24px;
+  color: inherit;
+  min-height: 44px;
+  padding: 6px 13px;
+  font: inherit;
+  cursor: pointer;
+}
+.farm-brief .advice-restore { margin-top: 14px; }
+.farm-advice button:first-child { background: #fff4d9; color: #163b32; }
+.farm-advice button:hover { text-decoration: underline; }
+.wrap.farm-hub {
+  margin-block: 28px 8px;
+}
+.farm-hub h2 {
+  font: 600 clamp(23px, 2vw, 32px)/1.25 var(--font-display);
+  margin-bottom: 16px;
+}
+.farm-hub h2::after {
+  content: "";
+  display: inline-block;
+  width: 56px;
+  height: 29px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: var(--leaf);
+  mask: url("./leaf-branch.svg") center / contain no-repeat;
+  transform: rotate(14deg);
+}
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.hub-grid a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border: var(--card-border);
+  border-radius: 16px;
+  padding: 16px 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+.hub-grid svg {
+  background: linear-gradient(140deg, #eef1db, #dce8d3);
+  box-shadow: inset 0 0 0 1px #3767461c;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 15px 5px;
+}
+.farm-hub summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-forest, var(--forest));
+  width: fit-content;
+  padding: 14px 4px;
+  min-height: 44px;
+}
+.hub-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #15373122;
+}
+.hub-recent a {
+  padding: 10px 14px;
+  background: var(--surface, #fffaf0);
+  border: var(--card-border);
+  border-radius: 20px;
+  font-size: 14px;
+}
+.hub-recent time {
+  margin-left: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+:is(.farm-brief, .farm-hub) :is(a, summary):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+body:has(.farm-hub)
+  :is(
+    #plant-photo,
+    #farm-weather,
+    #daily-plan,
+    #applications,
+    #crop-advisor,
+    #farm-ledger,
+    #mandi
+  ) {
+  scroll-margin-top: 110px;
+}
+@media (hover: hover) {
+  :is(.brief-metrics, .hub-grid, .hub-recent) a:hover {
+    border-color: var(--leaf);
+    box-shadow: var(--shadow-soft);
+  }
+  .brief-next:hover {
+    background: var(--forest-deep);
+  }
+}
+@media (max-width: 1200px) {
+  .hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .farm-brief {
+    margin-inline: auto;
+  }
+  .farm-brief .brief-metrics a {
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .brief-next::before {
+    opacity: 0.2;
+  }
+  .farm-sprig {
+    width: 24px;
+    margin-right: 5px;
+  }
+  .farm-hub h2::after {
+    width: 40px;
+    margin-left: 7px;
+  }
+  .wrap.farm-hub {
+    margin-top: 22px;
+  }
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hub-grid a {
+    padding: 12px 9px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .hub-grid svg {
+    width: 21px;
+    height: 21px;
+    padding: 6px;
+  }
+  .brief-metrics {
+    gap: 6px;
+  }
+  .brief-metrics a {
+    padding: 10px 4px;
+    border-radius: 13px;
+  }
+  .brief-metrics span,
+  .brief-metrics small {
+    font-size: 13px;
+    line-height: 1.3;
+    max-width: 100%;
+  }
+  .brief-next {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px), (min-width: 1201px) and (max-width: 1500px) {
+  .hub-grid a {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

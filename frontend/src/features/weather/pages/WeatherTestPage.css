@@ -1,0 +1,28 @@
+.diagnostics {
+  max-width: 850px;
+}
+.test-box {
+  padding: 24px;
+  margin: 20px 0;
+  background: var(--surface, var(--white));
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.test-box h2 {
+  font-size: var(--card-title-size);
+  margin-bottom: 14px;
+}
+.test-box pre {
+  background: var(--canvas, var(--cream));
+  font: 500 13px/1.6 var(--font-mono);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  overflow: auto;
+}
+.success {
+  color: var(--text-forest, var(--forest));
+}
+.error {
+  color: var(--text-alert, #92382c);
+}

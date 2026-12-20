@@ -1,0 +1,135 @@
+.samarth-dock .samarth-trigger {
+  position: relative;
+}
+.orb-signal {
+  --energy: 0;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #fff4c32b;
+}
+.orb-signal::before,
+.orb-signal::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+}
+.orb-signal[data-live="true"]::before {
+  border: 2px solid #88cf9b;
+  box-shadow: 0 0 0 4px #327e5745;
+}
+.orb-signal[data-state="listening"]::after {
+  border: 2px solid #efc873;
+  opacity: calc(0.62 + 0.38 * var(--energy));
+  transform: scale(calc(1 + var(--energy) * 0.12));
+  box-shadow: 0 0 0 calc(3px + 9px * var(--energy)) #efc87340;
+}
+.orb-signal:is([data-state="processing"], [data-state="knowledge"])::after {
+  padding: 3px;
+  background: conic-gradient(
+    from 20deg,
+    #dfae5333 15%,
+    #dfae53 72%,
+    #fff3c6 94%,
+    #dfae5333
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.orb-signal:is(
+    [data-state="offline"],
+    [data-state="disconnected"],
+    [data-state="retry"],
+    [data-state="silent"],
+    [data-state="unavailable"]
+  )::after {
+  border: 2px solid #e2a044;
+  box-shadow: 0 0 12px #bc772755;
+}
+.orb-signal em {
+  display: flex;
+  position: absolute;
+  inset: 76% 0 auto;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.orb-signal b {
+  width: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+}
+.ask-emblem .orb-signal em {
+  top: auto;
+  bottom: 14%;
+}
+.orb-signal[data-state="speaking"] ~ :is(.ask-wave, .orb-subtitle),
+.samarth-trigger .orb-signal[data-state="speaking"] ~ .ask-microphone {
+  visibility: hidden;
+}
+.samarth-trigger .orb-signal em {
+  inset: 50% auto auto 10px;
+  transform: translateY(-50%);
+  width: 24px;
+  gap: 2px;
+}
+.samarth-trigger .orb-signal b:nth-child(even) {
+  display: none;
+}
+.samarth-trigger .orb-signal[data-state="listening"]::after {
+  transform: none;
+  box-shadow: 0 0 0 calc(1px + 5px * var(--energy)) #efc87366;
+}
+:is(.ask-float, .orb-btn)[data-phase]:not([data-phase="ready"]) .orb-rings i {
+  animation: none;
+  opacity: 0;
+}
+.orb-btn.listening .orb-core:has(.orb-signal) {
+  background: var(--ask-fill);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.ask-emblem, .orb-btn, .samarth-trigger):hover .orb-signal {
+    box-shadow:
+      inset 0 0 0 1px #f4ce7eb3,
+      0 0 22px #dfaf544d;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb-signal[data-state="ready"][data-live="false"]::before {
+    box-shadow:
+      0 0 0 1px #f4da925e,
+      0 0 16px #ffda833d;
+    animation: signal-breathe 3.8s ease-in-out infinite alternate;
+  }
+  .orb-signal[data-live="true"]::before {
+    animation: signal-breathe 1.6s ease-in-out infinite alternate;
+  }
+  :is(.orb-core, .ask-emblem)
+    .orb-signal:is([data-state="processing"], [data-state="knowledge"])::after {
+    animation: signal-turn 1.55s linear infinite;
+  }
+  .samarth-trigger
+    .orb-signal:is([data-state="processing"], [data-state="knowledge"])::after {
+    animation: signal-breathe 0.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes signal-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes signal-breathe {
+  from {
+    opacity: 0.4;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}

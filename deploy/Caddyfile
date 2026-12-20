@@ -1,0 +1,38 @@
+{$DOMAIN} {
+  root * /srv
+  encode zstd gzip
+  header {
+    -Server
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    Strict-Transport-Security "max-age=86400"
+    Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)"
+    Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://{$DOMAIN} https://{$PROJECT_REF}.supabase.co wss://{$PROJECT_REF}.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+  @api path /health /weather /mandi /knowledge/search /ask /ws/voice /ledger/draft /plants/check /crops/recommend /push/key /push/enable /push/status /push/disable
+  handle @api {
+    request_body {
+      max_size 16MB
+    }
+    header >Cache-Control "no-store"
+    reverse_proxy api:8000
+  }
+  handle /assets/* {
+    header Cache-Control "public, max-age=31536000, immutable"
+    file_server
+  }
+  @public path /guides-sw.js /manifest.webmanifest /samarth-180.png /samarth-192.png /samarth-512.png
+  handle @public {
+    header Cache-Control "no-cache"
+    file_server
+  }
+  @pages path / /dashboard /admin /community /home-farming /login /business-chat /call-support /government-schemes /loan-support /partnerships /premium /profile /profile-setup /revenue /start-business /pages/*.html /index.html /samarthAI.html
+  handle @pages {
+    header Cache-Control "no-store"
+    rewrite * /index.html
+    file_server
+  }
+  handle {
+    respond 404
+  }
+}

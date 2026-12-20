@@ -1,0 +1,124 @@
+.team,
+.team-rating {
+  color: var(--text-heading, #153931);
+  font-family: Hind, sans-serif;
+}
+.team-rating,
+.team header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 22px;
+}
+.team-rating a,
+.team header div {
+  margin-right: auto;
+}
+.team button,
+.team select,
+.team-rating button,
+.team input {
+  background: var(--surface, #fffaf0);
+  color: var(--text-heading, #153931);
+  border: 1px solid #b7c5b9;
+  border-radius: 24px;
+  padding: 9px 17px;
+  font: inherit;
+  cursor: pointer;
+}
+.team button,
+.team-rating button[aria-pressed="true"] {
+  background: #204e41;
+  color: white;
+}
+.team {
+  padding-bottom: 150px;
+}
+.team header {
+  background: #163932;
+  color: #fff7df;
+  padding: clamp(18px, 4vw, 42px);
+  border-radius: 24px;
+  margin-top: 24px;
+}
+.team header h1 {
+  font:
+    500 clamp(26px, 4vw, 42px) Fraunces,
+    serif;
+  color: inherit;
+}
+.team header small {
+  color: #ffd17c;
+  letter-spacing: 0.16em;
+}
+.team header button {
+  border-color: #ffcc76;
+}
+.team-health {
+  margin: 18px 0;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.team article {
+  background: var(--surface, #fffdf7);
+  border: 1px solid #d9dacb;
+  border-radius: 20px;
+  padding: clamp(14px, 2vw, 26px);
+  overflow: auto;
+  max-height: 440px;
+}
+.team h2 {
+  font:
+    500 24px Fraunces,
+    serif;
+  margin: 6px 0;
+}
+.team .half {
+  grid-column: span 2;
+}
+.team .full {
+  grid-column: 1/-1;
+}
+.team-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0;
+}
+.team-bar meter {
+  flex: 1;
+  min-width: 20px;
+}
+.team hr {
+  border: 0;
+  border-top: 1px solid #d9dacb;
+  margin: 24px 0;
+}
+.team-table {
+  overflow: auto;
+  margin: 14px 0;
+}
+.team table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  border-collapse: collapse;
+}
+.team td,
+.team th {
+  padding: 9px;
+  border-bottom: 1px solid #dedccc;
+}
+.team input {
+  width: 105px;
+  cursor: text;
+}
+@media (max-width: 760px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

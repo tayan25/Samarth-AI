@@ -1,0 +1,262 @@
+/* =========================================
+           PROFILE SETUP PAGE
+        ========================================= */
+
+.profile-page {
+  min-height: 100vh;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  font-family: var(--font-body);
+}
+
+/* =========================================
+           MAIN
+        ========================================= */
+
+.profile-main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 70px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+           CARD
+        ========================================= */
+
+.profile-card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--surface, var(--white));
+  padding: 42px 46px 45px;
+  box-sizing: border-box;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: var(--leaf-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31px;
+}
+
+.profile-title {
+  text-align: center;
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin: 0 0 10px;
+}
+
+.profile-subtitle {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 auto 32px;
+  max-width: 500px;
+}
+
+/* =========================================
+           FORM
+        ========================================= */
+
+.profile-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 21px;
+}
+
+.form-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-forest-deep, var(--forest-deep));
+  margin-bottom: 8px;
+}
+
+.required {
+  color: var(--text-alert, #c45a45);
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: var(--surface, var(--white));
+  color: var(--text-forest-deep, var(--forest-deep));
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--ink-soft);
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(31, 75, 63, 0.08);
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+/* =========================================
+           TWO COLUMN FORM
+        ========================================= */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* =========================================
+           BUSINESS STATUS
+        ========================================= */
+
+.status-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.status-option {
+  position: relative;
+}
+
+.status-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.status-option label {
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-forest, var(--forest));
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.status-option label:hover {
+  border-color: var(--forest);
+}
+
+.status-option input:checked + label {
+  background: var(--leaf-tint);
+  border-color: var(--forest);
+  color: var(--text-forest, var(--forest));
+  font-weight: 700;
+}
+
+/* =========================================
+           CONTINUE BUTTON
+        ========================================= */
+
+.continue-button {
+  width: 100%;
+  height: 52px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+  border: 0;
+}
+
+.continue-button:active {
+  transform: scale(0.99);
+}
+
+.continue-button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================
+           MESSAGE
+        ========================================= */
+
+.form-message {
+  display: none;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message.error {
+  display: block;
+  background: var(--surface, #fff0ed);
+  color: var(--text-alert, #9b3d2e);
+  border: 1px solid #f0c7c0;
+}
+
+.form-message.success {
+  display: block;
+  background: var(--raised, #eaf6ef);
+  color: var(--text-leaf, var(--leaf));
+  border: 1px solid #c5e3d0;
+}
+
+/* =========================================
+           FOOTER NOTE
+        ========================================= */
+
+.profile-note {
+  text-align: center;
+  margin-top: 23px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+           RESPONSIVE
+        ========================================= */
+
+@media (max-width: 650px) {
+  .profile-card {
+    padding: 32px 22px 35px;
+    border-radius: 18px;
+  }
+
+  .profile-subtitle {
+    font-size: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .status-options {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,305 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-name {
+  color: var(--text-forest-deep, var(--forest-deep));
+  font: var(--brand-font);
+}
+.brand-name em {
+  color: var(--gold);
+  font-style: normal;
+}
+.brand-tagline {
+  font-family: "Noto Sans Devanagari", "Mangal", var(--font-body), sans-serif;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* Shared across the dashboard, forms and standalone views. */
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-body);
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 28px;
+  min-height: 70px;
+  background: var(--surface, rgba(247, 243, 232, 0.92));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(31, 75, 63, 0.14);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.back-link {
+  display: inline-block;
+  padding: 9px 16px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+:is(
+    .start-inner,
+    .support-inner,
+    .schemes-inner,
+    .profile-title,
+    .premium-hero,
+    .partnership-title,
+    .revenue-title,
+    .missing-page
+  )
+  h1,
+.diagnostics h1 {
+  font-size: var(--hero-size);
+  font-weight: 600;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+:is(.profile-title, .premium-hero, .partnership-title, .revenue-title) h1 em {
+  font-weight: 500;
+}
+.login-intro h1,
+h1.profile-title,
+.find-section h2 {
+  font-size: var(--section-size);
+  line-height: 1.18;
+  font-weight: 600;
+}
+.missing-page,
+.diagnostics,
+.start-inner.wrap,
+.schemes-inner.wrap,
+.support-inner.wrap {
+  width: min(100% - 40px, 1000px);
+  margin: clamp(32px, 5vw, 64px) auto 72px;
+  padding: 0;
+}
+.start-inner.wrap {
+  max-width: 880px;
+}
+.missing-page .back-link {
+  margin-top: 24px;
+}
+:is(.start-inner, .schemes-inner, .support-inner) .subtitle {
+  font-size: var(--lead-size);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 46em;
+  margin: 14px 0 28px;
+}
+.form-card {
+  background: var(--surface, var(--white));
+  border-radius: var(--radius-lg);
+  border: var(--card-border);
+  padding: clamp(20px, 3vw, 36px);
+  box-shadow: var(--shadow-card);
+}
+.form-grid,
+.find-grid {
+  display: grid;
+  gap: 20px;
+}
+:is(.form-card, .find-section) .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+:is(.form-card, .find-section) label {
+  font-weight: 600;
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+:is(.form-card, .find-section) :is(input, select),
+.profile-form :is(.form-input, .form-select) {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 14px;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--surface, var(--white));
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+}
+:is(.form-card, .find-section, .profile-form) :is(input, select):focus {
+  border-color: var(--forest);
+  outline: 3px solid var(--leaf-tint);
+}
+.status-option input:focus-visible + label {
+  outline: 2px solid var(--gold);
+}
+.form-card .actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.primary-btn,
+.support-btn,
+.primary-button,
+.continue-button,
+.diagnostics button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  min-height: 44px;
+  cursor: pointer;
+  border: 0;
+}
+:is(.primary-btn, .primary-button, .continue-button):disabled {
+  cursor: not-allowed;
+}
+.support-btn,
+.find-section .primary-btn {
+  margin-top: 16px;
+}
+.form-note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: var(--detail-size);
+  line-height: 1.6;
+}
+@media (min-width: 720px) {
+  .form-grid,
+  .find-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(.form-grid, .find-grid) .full {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 540px) {
+  .page-header {
+    padding: 12px 16px;
+  }
+  .back-link span {
+    display: none;
+  }
+  .form-card .primary-btn,
+  .find-section .primary-btn {
+    width: 100%;
+  }
+}
+
+/* Shared dashboard actions. Page styles control placement and dimensions. */
+:is(
+  .cta-btn,
+  .submit-btn,
+  .login-btn,
+  .landing-primary,
+  .primary-btn,
+  .support-btn,
+  .primary-button,
+  .continue-button,
+  .premium-button,
+  .diagnostics button,
+  .pill-btn,
+  .back-link,
+  .back-button,
+  .google-button,
+  .quick-question,
+  .landing-watch,
+  .audience-options button
+) {
+  font: var(--action-font);
+  letter-spacing: normal;
+  border-radius: 999px;
+}
+:is(
+  .cta-btn,
+  .submit-btn,
+  .login-btn,
+  .landing-primary,
+  .primary-btn,
+  .support-btn,
+  .primary-button,
+  .continue-button,
+  .premium-button,
+  .diagnostics button
+) {
+  color: var(--white);
+  background: var(--forest);
+  box-shadow: var(--shadow-card);
+}
+:is(
+    .cta-btn,
+    .submit-btn,
+    .login-btn,
+    .landing-primary,
+    .primary-btn,
+    .support-btn,
+    .primary-button,
+    .continue-button,
+    .diagnostics button,
+    .send-button,
+    .voice-button:not(.listening)
+  ):hover:not(:disabled) {
+  background: var(--forest-deep);
+}
+:is(.primary-btn, .primary-button, .continue-button, .premium-button):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+:is(
+  .pill-btn,
+  .back-link,
+  .back-button,
+  .google-button,
+  .quick-question,
+  .landing-watch,
+  .audience-options button
+) {
+  background: var(--raised, var(--cream-dark));
+  color: var(--text-forest-deep, var(--forest-deep));
+  border: 1px solid rgba(31, 75, 63, 0.14);
+}
+:is(
+  .pill-btn,
+  .back-link,
+  .back-button,
+  .google-button,
+  .quick-question,
+  .landing-watch,
+  .audience-options button
+):hover {
+  background: var(--secondary-hover);
+}
+.back-button {
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+.audience-options button[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--forest-deep);
+  border-color: var(--gold-light);
+}

@@ -1,0 +1,154 @@
+.application-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  background: var(--raised, var(--cream-dark));
+  padding: 36px max(5%, calc((100vw - 1250px) / 2));
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+.application-list,
+.application-buttons,
+.application-heading {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.application-list {
+  flex: 1 1 580px;
+}
+.application-strip button,
+.application-dialog button,
+.checklist-open {
+  min-height: 44px;
+  border: 1px solid #24584535;
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: var(--text-forest, var(--forest));
+  background: var(--canvas, var(--cream));
+  font: 600 1rem/1.5 var(--font-body);
+  cursor: pointer;
+}
+.application-list button {
+  flex: 1 1 145px;
+  box-shadow: 0 3px 0 #15373129;
+  overflow-wrap: anywhere;
+}
+.application-strip button:hover,
+.application-dialog button:hover,
+.checklist-open:hover {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.application-strip small {
+  display: block;
+  font-size: 0.9rem;
+}
+.application-strip .due {
+  background: var(--surface, #ffe2a1);
+  border-color: #a06015;
+}
+#root .application-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 94vw;
+  width: 32rem;
+  max-height: 90dvh;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  padding: clamp(16px, 4vw, 28px);
+  border: none;
+  border-radius: 22px;
+  font: 400 1rem/1.5 var(--font-body);
+  white-space: normal;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.application-dialog::backdrop {
+  background: #102f27ab;
+}
+.application-heading {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  margin-bottom: 14px;
+}
+.application-heading h2 {
+  font-size: 1.45rem;
+}
+.application-heading button {
+  font-size: 1.4rem;
+  padding: 0;
+  min-width: 44px;
+}
+.application-dialog fieldset {
+  border: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.application-dialog label {
+  display: block;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.application-dialog :is(select, input[type="date"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #859b90;
+  border-radius: 12px;
+  background: var(--surface, white);
+  color: inherit;
+  font: inherit;
+  padding: 8px 10px;
+  margin: 4px 0 12px;
+}
+.application-dialog .application-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 400;
+}
+.application-check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--forest);
+}
+.application-dialog a {
+  display: inline-block;
+  padding-block: 12px;
+  text-decoration: underline;
+  color: var(--text-forest, var(--forest));
+  font-weight: 600;
+}
+.application-dialog h3 {
+  margin: 6px 0;
+}
+.application-buttons {
+  margin-top: 16px;
+}
+.application-dialog button[type="submit"],
+.checklist-open {
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: 25px;
+}
+.checklist-open {
+  flex: none;
+  white-space: nowrap;
+}
+.application-dialog [role="status"] {
+  font-weight: 600;
+  color: var(--text-forest, var(--forest));
+}
+.application-dialog [role="alert"] {
+  color: var(--text-alert, #832e18);
+}

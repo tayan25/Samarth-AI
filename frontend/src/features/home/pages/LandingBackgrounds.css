@@ -1,0 +1,106 @@
+.landing :is(.landing-services, .landing-steps, .landing-audience, .landing-why, .landing-cta, .landing-footer) {
+  position: relative;
+  isolation: isolate;
+}
+
+.landing :is(.landing-services, .landing-steps, .landing-audience, .landing-why, .landing-cta, .landing-footer)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--scene) var(--crop) / cover no-repeat;
+  filter: blur(3px) saturate(0.85);
+  mask-composite: intersect;
+}
+
+.landing .landing-services {
+  --scene: url("../../../assets/images/rural/nagpur.jpg");
+  --crop: center 48%;
+  width: 100%;
+  padding-inline: var(--page-gutter);
+  overflow: clip;
+}
+.landing .landing-services::before {
+  inset: -7px;
+  opacity: .52;
+  mask-image: radial-gradient(ellipse 46% 40% at 50% 18%, transparent 28%, black),
+    linear-gradient(transparent, black 22%, black 86%, transparent);
+}
+
+.landing-steps {
+  --scene: url("../../../assets/images/rural/palacode.jpg");
+  --crop: center 50%;
+  overflow: clip;
+}
+.landing .landing-steps::before {
+  inset: -7px;
+  opacity: 0.46;
+  mask-image: linear-gradient(90deg, #0007, #0004 32%, black 65%),
+    linear-gradient(transparent, black 24%, black);
+}
+
+.landing-audience {
+  --scene: url("../../../assets/images/rural/hingoli.jpg");
+  --crop: center 78%;
+  overflow: clip;
+}
+.landing .landing-audience::before {
+  inset: -7px;
+  opacity: 0.43;
+  mask-image: linear-gradient(90deg, black, #0004 33%, #0004 67%, black);
+}
+
+.landing-why {
+  --scene: url("../../../assets/images/rural/puthur.jpg");
+  --crop: center 36%;
+}
+.landing .landing-why::before {
+  right: 42%;
+  opacity: 0.5;
+  mask-image: linear-gradient(transparent 18%, #0002 54%, black 80%, transparent),
+    linear-gradient(90deg, transparent, black 40%, black 68%, transparent);
+}
+
+.landing-cta {
+  --scene: url("../../../assets/images/rural/champa.jpg");
+  --crop: center 46%;
+  overflow: clip;
+}
+.landing .landing-cta::before {
+  inset: -6px;
+  opacity: 0.58;
+  mask-image: linear-gradient(90deg, transparent, #0002 37%, black 64%, #0006);
+}
+
+.landing-footer {
+  --scene: url("../../../assets/images/paddy.jpg");
+  --crop: center 62%;
+}
+.landing .landing-footer::before {
+  opacity: 0.32;
+  mask-image: linear-gradient(transparent, #0005 55%, black),
+    linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+}
+
+@media (max-width: 900px) {
+  .landing .landing-services::before {
+    mask-image: linear-gradient(transparent, #0002 100px, black 220px, black 90%, transparent);
+  }
+  .landing .landing-steps::before {
+    mask-image: linear-gradient(transparent, #0005 35%, black 78%);
+  }
+  .landing .landing-audience::before {
+    opacity: 0.26;
+    mask-image: linear-gradient(black, #0006 60%, black);
+  }
+  .landing .landing-why::before {
+    right: 0;
+    height: 320px;
+    opacity: 0.24;
+    mask-image: linear-gradient(transparent, black 60%, transparent);
+  }
+  .landing .landing-cta::before {
+    mask-image: linear-gradient(transparent, #0003 47%, black);
+  }
+}

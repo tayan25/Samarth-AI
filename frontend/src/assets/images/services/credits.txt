@@ -1,0 +1,5 @@
+Photographs from Unsplash (https://unsplash.com/license)
+shop.jpg https://unsplash.com/photos/man-standing-inside-store-0NTl61e9fTk
+rupee.jpg https://unsplash.com/photos/round-gold-colored-rupee-coins-and-banknotes-KzUiI7ENbws
+call.jpg https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk
+The Government Schemes photograph is credited in ../credits.txt.

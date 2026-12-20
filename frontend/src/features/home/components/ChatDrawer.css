@@ -1,0 +1,56 @@
+.dashboard-chat {
+  position: fixed;
+  z-index: 110;
+  right: 0;
+  top: 50%;
+  top: 50dvh;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.dashboard-chat .chat-handle {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  background: #1f4b3f;
+  color: #ffce69;
+  border: 1px solid #cfac65;
+  border-right: none;
+  border-radius: 18px 0 0 18px;
+  box-shadow: 0 4px 16px #071b1626;
+  cursor: pointer;
+}
+.chat-handle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dashboard-chat #voiceConversation {
+  display: flex;
+  flex-direction: column;
+  width: min(500px, 100vw - 52px);
+  max-width: none;
+  height: min(480px, 100dvh - 32px);
+  margin: 0 44px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface, #fff);
+  transform: translateX(100%);
+  transition: transform .25s ease, opacity .2s ease, visibility .25s;
+}
+.dashboard-chat #voiceConversation.active {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.dashboard-chat .conversation-messages { height: auto; }
+@media (max-width: 600px) {
+  .dashboard-chat #voiceConversation { border-radius: 18px; }
+  .dashboard-chat .conversation-header { padding: 12px; }
+  .dashboard-chat .conversation-messages { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-chat #voiceConversation { transition: none; }
+}

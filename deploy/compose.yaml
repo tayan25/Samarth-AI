@@ -1,0 +1,56 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+      args:
+        DOMAIN: ${DOMAIN:?Set DOMAIN}
+        PROJECT_REF: ${PROJECT_REF:?Set PROJECT_REF}
+        PUBLISHABLE_KEY: ${PUBLISHABLE_KEY:?Set PUBLISHABLE_KEY}
+    environment:
+      DOMAIN: ${DOMAIN}
+      PROJECT_REF: ${PROJECT_REF}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+      - config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      samarth:
+        ipv4_address: 172.28.74.2
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=128m,mode=1777"]
+    networks: [samarth]
+    environment:
+      FRONTEND_ORIGINS: https://${DOMAIN}
+      SUPABASE_URL: https://${PROJECT_REF}.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?Set service key}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set Gemini key}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+networks:
+  samarth:
+    ipam:
+      config:
+        - subnet: 172.28.74.0/24
+volumes:
+  certificates:
+  config:

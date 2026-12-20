@@ -1,0 +1,146 @@
+.farm-weather {
+  margin-block: 32px;
+  padding: clamp(16px, 3vw, 36px);
+  border-radius: 24px;
+  background: var(--forest-deep);
+  color: var(--cream);
+  scroll-margin-top: 105px;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-soft);
+}
+.farm-weather h2 {
+  color: var(--cream);
+  font-size: clamp(24px, 3vw, 36px);
+}
+.forecast-top,
+.forecast-current,
+.farm-weather footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.forecast-current {
+  justify-content: flex-start;
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 14px;
+}
+.farm-weather button,
+.farm-weather summary {
+  min-height: 46px;
+  font: 600 1rem/1.45 var(--font-body);
+  border-radius: 24px;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: var(--text-forest-deep, var(--forest-deep));
+  background: var(--canvas, var(--cream));
+}
+.farm-weather button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.farm-weather aside,
+.forecast-care {
+  background: #ffffff12;
+  padding: 14px 18px;
+  margin-top: 16px;
+  border-radius: 14px;
+}
+.farm-weather aside {
+  color: #442808;
+  background: #ffe4a8;
+}
+.forecast-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 22px;
+}
+.forecast-days button {
+  border-radius: 15px;
+  padding: 14px 6px;
+  font-size: 0.95rem;
+}
+.forecast-days strong,
+.forecast-work strong {
+  display: block;
+  font: 600 1.2rem/1.55 var(--font-display);
+  margin-block: 6px;
+}
+.forecast-days span {
+  display: block;
+}
+.forecast-days button[aria-pressed="true"] {
+  background: var(--gold-light);
+  box-shadow: inset 0 -4px 0 #b68735;
+}
+.forecast-days button:hover {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+.forecast-work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+.forecast-work p {
+  grid-column: 1/-1;
+}
+.forecast-work strong,
+.farm-weather a {
+  color: var(--gold-light);
+}
+.farm-weather details {
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  border-radius: 18px;
+}
+.forecast-scroll {
+  overflow: auto;
+  max-height: 345px;
+}
+.farm-weather table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.farm-weather th,
+.farm-weather td {
+  padding: 10px 14px;
+  border-top: 1px solid #15373128;
+  white-space: nowrap;
+}
+.farm-weather thead th {
+  background: var(--raised, var(--cream-dark));
+  position: sticky;
+  top: 0;
+}
+.farm-weather footer {
+  margin-top: 14px;
+}
+.farm-weather a {
+  display: inline-block;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1050px) {
+  .forecast-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .forecast-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .forecast-work {
+    grid-template-columns: 1fr;
+  }
+  .forecast-days button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}

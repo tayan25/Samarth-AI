@@ -1,0 +1,271 @@
+.dock-content {
+  display: contents;
+}
+@media (max-width: 760px) {
+  html {
+    --bottom-space: calc(100px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--bottom-space);
+  }
+  body:has(.samarth-dock[data-mobile="true"]) {
+    padding-bottom: var(--bottom-space);
+  }
+  body:has(dialog[open]:is(.mobile-session, .mobile-tools)) {
+    overflow: hidden;
+  }
+  :is(.site-header, .landing-header, .page-header) {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  .samarth-dock[data-mobile="true"] {
+    inset: auto 0 0;
+    display: block;
+    z-index: 48;
+  }
+  .samarth-dock [role="navigation"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr 58px 1fr 1fr;
+    align-items: center;
+    width: min(100%, 540px);
+    margin-inline: auto;
+    padding: 7px max(4px, env(safe-area-inset-right))
+      calc(7px + env(safe-area-inset-bottom))
+      max(4px, env(safe-area-inset-left));
+    gap: 1px;
+    background: var(--surface, #fffcf3);
+    border: 1px solid #15373122;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -5px 24px #1537311a;
+  }
+  .samarth-dock [role="navigation"] > :is(a, button):not(.samarth-trigger) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    min-height: 56px;
+    min-width: 0;
+    padding: 4px 2px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: none;
+    border-radius: 15px;
+    color: var(--text-forest, var(--forest));
+    background: transparent;
+    box-shadow: none;
+    font: 600 12px/1.15 var(--font-body);
+    touch-action: manipulation;
+  }
+  .samarth-dock
+    [role="navigation"]
+    > :is(a, button):not(.samarth-trigger):is([aria-current="page"], :active) {
+    background: var(--raised, #e5ecdd);
+  }
+  .samarth-dock [role="navigation"] > button.live-talk[aria-pressed="true"] {
+    color: var(--text-alert, #8d3424);
+    background: var(--surface, #fff2d8);
+  }
+  .samarth-dock [role="navigation"] > :is(a, button) > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .samarth-dock [role="navigation"] > .samarth-trigger {
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-self: center;
+    border-radius: 50%;
+  }
+  .samarth-dock [role="navigation"] > .samarth-trigger .ask-microphone {
+    width: 28px;
+    height: 31px;
+  }
+  .samarth-dock [role="navigation"] > .samarth-trigger span {
+    display: none;
+  }
+  .samarth-dock [role="navigation"] .orb-signal em {
+    left: calc(50% - 12px);
+  }
+  .samarth-dock :focus-visible {
+    outline: 3px solid #bb821f;
+    outline-offset: 1px;
+  }
+  .samarth-dock .mobile-tools,
+  #root dialog.reading-panel,
+  .voice-tools dialog.voice-editor {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    max-height: min(86dvh, 740px);
+    width: min(100%, 540px);
+    max-width: none;
+    border: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--canvas, var(--cream));
+    color: var(--text-forest-deep, var(--forest-deep));
+    padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  #root dialog.reading-panel,
+  .voice-tools dialog.voice-editor {
+    padding-top: 24px;
+  }
+  .mobile-tools::backdrop {
+    background: #0a2c24a8;
+  }
+  .mobile-tools header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block: 16px;
+    background: var(--canvas, var(--cream));
+  }
+  .mobile-tools h2 {
+    font: 600 22px/1.2 var(--font-display);
+    overflow-wrap: anywhere;
+  }
+  .mobile-tools header button,
+  .mobile-session .samarth-panel > button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: none;
+    color: var(--text-forest, var(--forest));
+    background: var(--raised, var(--cream-dark));
+    font-size: 24px;
+  }
+  .mobile-tools .hub-grid a {
+    overflow-wrap: anywhere;
+  }
+  .samarth-dock .mobile-session[open] {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: max(14px, env(safe-area-inset-top)) 14px
+      max(22px, env(safe-area-inset-bottom));
+    border: 0;
+    background: linear-gradient(160deg, #265541, var(--forest-deep) 65%);
+    overscroll-behavior: contain;
+  }
+  .mobile-session .samarth-panel {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto minmax(90px, 1fr) auto auto;
+    align-items: center;
+    max-height: none;
+    gap: 12px;
+    background: var(--canvas, var(--cream));
+    padding: 14px;
+  }
+  .mobile-session .samarth-panel > strong {
+    grid-area: 1 / 1;
+    font: 600 22px/1.25 var(--font-display);
+  }
+  .mobile-session .samarth-panel > button {
+    grid-area: 1 / 2;
+  }
+  .mobile-session .samarth-panel > div {
+    grid-column: 1/-1;
+  }
+  .mobile-session .samarth-panel [role="log"] {
+    max-height: none;
+    align-self: stretch;
+    overscroll-behavior: contain;
+  }
+  .mobile-listener {
+    display: grid;
+    min-height: 100%;
+    justify-items: center;
+    align-content: center;
+    gap: 24px;
+    padding: 22px;
+    text-align: center;
+    background: radial-gradient(ellipse closest-side, #ccd8ba63, transparent);
+  }
+  .mobile-listener > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(88px, 20dvh, 148px);
+    aspect-ratio: 1;
+    background: var(--ask-fill);
+    box-shadow: var(--ask-shadow);
+    border-radius: 50%;
+  }
+  .mobile-listener .ask-microphone {
+    width: 42%;
+    height: auto;
+  }
+  .mobile-listener strong { font: 600 20px/1.25 var(--font-display); }
+  body:has(:is(input:not([type=radio],[type=checkbox],[type=range],[type=file]),textarea,[contenteditable="true"]):focus) .samarth-dock[data-mobile="true"] [role="navigation"] {
+    display: none;
+  }
+  .mobile-session .samarth-panel [role="log"] p {
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--surface, #fffdf7);
+    line-height: 1.55;
+  }
+  .mobile-session .samarth-panel [role="status"] {
+    text-align: center;
+  }
+  .mobile-session .samarth-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .mobile-session .voice-tools button,
+  .garden-dots button,
+  .farm-hub summary,
+  .hub-grid a {
+    min-height: 44px;
+  }
+  .mobile-session .samarth-trigger {
+    min-height: 52px;
+  }
+  .farm-hub > .hub-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding: 4px 3px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #537e635e transparent;
+  }
+  .farm-hub > .hub-grid a {
+    flex: 0 0 clamp(136px, 43%, 186px);
+    scroll-snap-align: start;
+    min-height: 108px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.samarth-lite)
+      :is(
+        dialog.mobile-tools,
+        dialog.reading-panel,
+        dialog.voice-editor,
+        dialog.mobile-session
+      )[open] {
+      animation: sheet-arrive 210ms ease-out;
+    }
+  }
+}
+@keyframes sheet-arrive {
+  from {
+    opacity: 0.6;
+    translate: 0 18px;
+  }
+}

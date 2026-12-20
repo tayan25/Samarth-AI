@@ -1,0 +1,86 @@
+.farmer-benefits {
+  position: relative;
+  isolation: isolate;
+  background: var(--forest-deep);
+  color: var(--cream);
+  padding: clamp(58px, 6vw, 100px) 7% 110px 53%;
+  scroll-margin-top: 80px;
+}
+.farmer-benefits .eyebrow {
+  font: 600 19px/1.2 var(--font-display);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+.benefit-photos {
+  position: absolute;
+  inset: 0 43% 0 0;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, black 55%, transparent);
+}
+.benefit-photos img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 80%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.benefit-photos img[data-slide="0"] {
+  object-position: 35% top;
+}
+.benefit-photos img.is-current {
+  opacity: 1;
+}
+.benefit-quotes {
+  display: grid;
+}
+.benefit-quotes p {
+  grid-area: 1 / 1;
+  font: 500 clamp(26px, 2.45vw, 40px)/1.28 var(--font-display);
+  text-wrap: pretty;
+  transition: opacity 0.45s ease 0.4s;
+}
+.benefit-quotes p[aria-hidden="true"] {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.farmer-benefits .farm-controls {
+  left: 53%;
+  bottom: 36px;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .farmer-benefits {
+    padding: 0 0 92px;
+  }
+  .benefit-photos {
+    position: relative;
+    inset: auto;
+    height: clamp(240px, 64vw, 340px);
+    mask-image: linear-gradient(black 58%, transparent);
+  }
+  .farmer-benefits .eyebrow {
+    position: absolute;
+    top: 20px;
+    right: 6%;
+    background: var(--forest-deep);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+  }
+  .benefit-quotes {
+    margin: -8px 6% 0;
+  }
+  .farmer-benefits .farm-controls {
+    left: 6%;
+    bottom: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .benefit-quotes p, .benefit-photos img {
+    transition: none;
+  }
+}

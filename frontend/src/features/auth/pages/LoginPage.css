@@ -1,0 +1,351 @@
+/* ================================
+       GENERAL
+    ================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--canvas, var(--cream));
+  color: var(--text-forest-deep, var(--forest-deep));
+  font-family: var(--font-body);
+}
+
+/* ================================
+       PAGE
+    ================================= */
+
+.login-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+       MAIN
+    ================================= */
+
+.login-main {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 36px max(7vw, (100% - 1200px) / 2);
+}
+
+.login-photo,
+.login-main::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.login-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 30% 30%;
+  filter: blur(3px);
+  transform: scale(1.02);
+}
+.login-main::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(100deg, #f7f3e8f0, #f7f3e8a6 33%, transparent 72%),
+    linear-gradient(#1537311c, #15373155);
+}
+
+.login-card {
+  width: min(472px, 100%);
+  background: var(--surface, rgba(255, 255, 253, 0.97));
+  padding: 36px 42px;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px -18px rgba(21, 55, 49, 0.32);
+}
+
+/* ================================
+       INTRO
+    ================================= */
+
+.login-intro {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.login-card .brand-mark {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+}
+.login-card .brand-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.login-intro h1 {
+  font-size: clamp(26px, 4vw, 34px);
+  margin: 0 0 0.6rem;
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+
+.login-intro p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ================================
+       FORM
+    ================================= */
+
+.phone-notice {
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  color: var(--text-forest-deep, var(--forest-deep));
+  background: var(--raised, var(--cream-dark));
+  overflow-wrap: anywhere;
+}
+.login-card button:disabled { opacity: .65; cursor: not-allowed; }
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  color: var(--text-forest-deep, var(--forest-deep));
+}
+
+.phone-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface, var(--white));
+}
+
+.country-code {
+  width: 62px;
+  border-right: 1px solid var(--field-border);
+  font-size: 1rem;
+  color: var(--text-forest-deep, var(--forest-deep));
+  text-align: center;
+  font-weight: 600;
+}
+
+.phone-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.phone-wrapper:focus-within {
+  border-color: var(--forest-deep);
+  box-shadow: 0 0 0 3px rgba(31, 75, 63, 0.08);
+}
+
+/* ================================
+       BUTTON
+    ================================= */
+
+.primary-button {
+  width: 100%;
+  cursor: pointer;
+  transition: 0.2s ease;
+  border: 0;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================
+       DIVIDER
+    ================================= */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 18px 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: var(--raised, var(--cream-dark));
+  flex: 1;
+}
+
+/* ================================
+       GOOGLE BUTTON
+    ================================= */
+
+.google-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 11px 1rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.google-icon {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* ================================
+       TERMS
+    ================================= */
+
+.terms {
+  text-wrap: balance;
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.terms a {
+  white-space: nowrap;
+  color: var(--text-forest-deep, var(--forest-deep));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ================================
+       OTP SCREEN
+    ================================= */
+
+.otp-screen {
+  display: none;
+}
+
+.otp-screen.active {
+  display: block;
+}
+
+.login-screen.hidden {
+  display: none;
+}
+
+.otp-message {
+  text-align: center;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.otp-phone {
+  color: var(--text-forest-deep, var(--forest-deep));
+  font-weight: 700;
+}
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.otp-input {
+  width: 48px;
+  height: 52px;
+  border: 1px solid var(--field-border);
+  border-radius: 9px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  outline: none;
+  min-width: 0;
+}
+
+.otp-input:focus {
+  border-color: var(--forest-deep);
+  box-shadow: 0 0 0 3px rgba(31, 75, 63, 0.08);
+}
+
+.resend {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.resend button {
+  border: none;
+  background: transparent;
+  color: var(--text-forest-deep, var(--forest-deep));
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.change-number {
+  display: block;
+  margin: 1rem auto 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ================================
+       RESPONSIVE
+    ================================= */
+
+@media (max-width: 850px) {
+  .login-main {
+    padding: 32px 16px;
+    justify-content: center;
+  }
+  .login-main::before {
+    background: #15373142;
+  }
+}
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .otp-inputs {
+    gap: 0.4rem;
+  }
+
+  .otp-input {
+    height: 48px;
+    min-width: 0;
+    width: min(42px, 12vw);
+  }
+}
