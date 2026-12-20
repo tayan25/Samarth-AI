@@ -1,3 +1,4 @@
+import { formCommand } from "@/features/business/services/formCommand";
 import { languages, useLanguage } from "@/i18n/Language";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { createAudio } from "../services/voiceService";
@@ -76,6 +77,10 @@ export function useVoice(context, selection, reviewPlan) {
     let typed = "";
     function travel(text) {
       const path = location.pathname.replace(/\/+$/, "") || "/";
+      if (!disposed && formCommand(text,path,translate.current)) {
+        endLive();
+        return true;
+      }
       if (!disposed && owner && reviewPlan && path === "/dashboard") {
         const action = requestedAction(text, translate.current);
         if (action) {

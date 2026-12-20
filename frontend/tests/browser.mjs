@@ -1007,6 +1007,34 @@ async function checkFields() {
       return events.findLast(e=>e.type==="auth").page;
     }
     await page.goto(address("loan-support"));
+    const guide = page.locator(".form-guide");
+    const click = name => guide.getByRole("button",{name,exact:true}).click();
+    const answer = guide.locator('input:not([type=checkbox])');
+    await click("Help me fill this form");
+    await guide.locator("select").selectOption("Buying equipment");
+    await click("Next");
+    await answer.fill("दो लाख रुपये");
+    await click("Review answers");
+    await page.selectOption("#loan-purpose","Other");
+    assert.equal(await guide.locator("input[type=checkbox]").count(),1);
+    const posts=[];
+    page.on("request",r=>{if(r.method()==="POST")posts.push(r.url())});
+    await click("Apply selected answers");
+    assert.equal(await page.inputValue("#loan-purpose"),"Other");
+    assert.match(await page.inputValue("#loan-amount"),/1 lakh/);
+    assert.deepEqual(posts,[]);
+    await click("Undo");
+    assert.equal(await page.inputValue("#loan-amount"),"");
+    await page.goto(address("start-business"));
+    await click("Help me fill this form");
+    await answer.fill("Shop");
+    await click("Review answers");
+    await guide.locator(".fg-row").first().getByRole("button").click();
+    await answer.fill("Dairy");
+    await click("Next");
+    await click("Cancel");
+    assert.equal(await page.inputValue("#idea"),"");
+    await page.goto(address("loan-support"));
     await page.click("#loanForm button[type=submit]");
     assert.deepEqual((await ask()).field,{key:"loan-purpose",choice:0,issue:"valueMissing"});
     await page.selectOption("#loan-purpose","Buying equipment");
@@ -1029,6 +1057,17 @@ async function checkFields() {
     await page.selectOption("#annual-income",{index:1});
     assert.deepEqual((await ask()).field,{key:"annual-income"});
     assert(!JSON.stringify(events).includes("private fixture"));
+    await page.goto(address("start-business"));
+    await page.click(".samarth-trigger");
+    for(const command of ["Help me fill this business form","Answer Dairy"]){
+      const compose=page.locator(".samarth-panel .chat-compose > form");
+      await compose.locator("textarea").fill(command);
+      await compose.locator("button[type=submit]").click();
+      await page.waitForFunction(()=>document.querySelector(".samarth-panel .chat-compose > form textarea").value==="");
+    }
+    assert.equal(await answer.inputValue(),"Dairy");
+    assert.equal(await page.inputValue("#idea"),"");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     console.log("Field context, validation, private choices and mobile chat passed");
   } finally {await page.context().close();}
 }

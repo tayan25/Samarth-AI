@@ -278,7 +278,13 @@ With memory enabled, Ask Samarth offers review after supported short English, Be
 
 Migration 20261219000100_conversation_memories.sql applied to the linked production database via db query. Verify migration tracking before a later bulk migration. Run npm run test:restore and the MEMORY_ONLY browser test in frontend, plus the backend unittest suite. Test model tool selection with a consenting account before relying on real speech.
 
-Next proposal is Phase 36 AI form filling assistant.
+## Phase 36 — Guided form filling
+
+Loan Support and Start a Business share a localized registry and a temporary React draft. Choose “Help me fill this form” or use that command in Ask Samarth on either page. Say or type “Answer” followed by a value, then check the suggestion and choose Next. The guide accepts exact translated choices and conservative rupee ranges. For ambiguous amounts select a range manually.
+
+Review, edit or deselect each proposed answer. Apply changes locally, then use Undo until the next manual edit. Only the original form button continues to advisory chat. There is no portal submission, automatic income inference, document import, profile lookup or new database storage. Spoken answers still use the existing voice service. The local guide never forwards form values to a model.
+
+Run frontend lint, unit tests, build and the FIELD_ONLY browser test. Check microphone recognition with consenting speakers and review regional translations before rollout.
 
 ## Checks for every phase
 
